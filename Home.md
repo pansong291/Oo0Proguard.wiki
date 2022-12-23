@@ -4,7 +4,7 @@ Welcome to the Oo0Proguard wiki!
 
 看过 MT 的 dex 文件的朋友们肯定都发现了它的所有类名、方法名、字段名都成了 Oo0 的各种混合体，这虽然不能起很好的保护作用，但还是可以恶心一下反编译你软件的人。  
 
-![图片](https://github.com/pansong291/Pictures/raw/master/github/L-JINBIN/Oo0Proguard/001.jpg)![图片](https://github.com/pansong291/Pictures/raw/master/github/L-JINBIN/Oo0Proguard/002.jpg)  
+![图片](https://pansong291.github.io/Pictures/github/L-JINBIN/Oo0Proguard/001.jpg)![图片](https://pansong291.github.io/Pictures/github/L-JINBIN/Oo0Proguard/002.jpg)  
 
 最开始我是通过给 Proguard 设置字典的方式来实现这个效果，也就是提前生成 N 个不同的 Oo0 组合保存到 txt 文件，然后在混淆配置中设置下即可。  
 
@@ -22,13 +22,13 @@ Windows 版本如果我没记错是先进入 Android Studio 的安装目录，�
 
 最后你可以看到下面几个文件夹：  
 
-![图片](https://github.com/pansong291/Pictures/raw/master/github/L-JINBIN/Oo0Proguard/003.jpg)  
+![图片](https://pansong291.github.io/Pictures/github/L-JINBIN/Oo0Proguard/003.jpg)  
 
 最高版本是5.3.3，所以现在我们去下载 Proguard-5.3.3 的源码，网址在 [https://sourceforge.net/projects/proguard/files/proguard/](https://sourceforge.net/projects/proguard/files/proguard/)  
 
 然后我们用 Intellij IDEA 来创建个 Java 项目，就取名 Oo0Proguard，创建完成后，解压 Proguard 的源码，把 src 文件夹复制过来。  
 
-![图片](https://github.com/pansong291/Pictures/raw/master/github/L-JINBIN/Oo0Proguard/004.jpg)  
+![图片](https://pansong291.github.io/Pictures/github/L-JINBIN/Oo0Proguard/004.jpg)  
 
 由于我们只需要编译 proguard-base.jar 包给 Android Studio 使用，所以删掉先一些不需要的源代码，分别为下面五个包：  
 * proguard/ant
@@ -39,20 +39,20 @@ Windows 版本如果我没记错是先进入 Android Studio 的安装目录，�
 
 同时把 proguard/MANIFEST.MF 也删掉，最终效果：  
 
-![图片](https://github.com/pansong291/Pictures/raw/master/github/L-JINBIN/Oo0Proguard/005.jpg)  
+![图片](https://pansong291.github.io/Pictures/github/L-JINBIN/Oo0Proguard/005.jpg)  
 
 现在来配置一下项目的 Artifacts，用来将源码打包成 jar。点击菜单 File - Project Structrue，然后如下图操作：  
 
-![图片](https://github.com/pansong291/Pictures/raw/master/github/L-JINBIN/Oo0Proguard/006.jpg)  
-![图片](https://github.com/pansong291/Pictures/raw/master/github/L-JINBIN/Oo0Proguard/007.jpg)  
+![图片](https://pansong291.github.io/Pictures/github/L-JINBIN/Oo0Proguard/006.jpg)  
+![图片](https://pansong291.github.io/Pictures/github/L-JINBIN/Oo0Proguard/007.jpg)  
 
 重命名输出的 jar 文件名为 proguard-base-5.3.3，操作如下：  
 
-![图片](https://github.com/pansong291/Pictures/raw/master/github/L-JINBIN/Oo0Proguard/008.jpg)  
+![图片](https://pansong291.github.io/Pictures/github/L-JINBIN/Oo0Proguard/008.jpg)  
 
 最后点击 OK 保存设置。我们再点击菜单 Build - Build Artifacts - Oo0Projuard:jar - Build，然后就可以看到打包好的 jar 了。  
 
-![图片](https://github.com/pansong291/Pictures/raw/master/github/L-JINBIN/Oo0Proguard/009.jpg)  
+![图片](https://pansong291.github.io/Pictures/github/L-JINBIN/Oo0Proguard/009.jpg)  
 
 OK，到这边我们完成了第一步，可以编译出原版的 proguard-base.jar 了。  
 
@@ -95,7 +95,7 @@ Android Studio 默认的 Proguard 配置中有一条
 
 打开 proguard/ConfigurationParser.java，搜索KEEP_ATTRIBUTES_OPTION，给该行的 if 语句加对大括号，然后添加代码删掉 configuration.keepAttributes 内的 InnerClasses 和 EnclosingMethod，如下图，红色框出来的是添加的代码。  
 
-![图片](https://github.com/pansong291/Pictures/raw/master/github/L-JINBIN/Oo0Proguard/010.jpg)  
+![图片](https://pansong291.github.io/Pictures/github/L-JINBIN/Oo0Proguard/010.jpg)  
 
 #### 创建Oo0名称工厂
 具体代码放在 Github 上，在 src/proguard/obfuscate/ONameFactory.java，其中我使用了 Random 来让每次运行生成的名称顺序不一样。  
@@ -150,7 +150,7 @@ sourceFileAttribute.u2sourceFileIndex =
 
 然后我们在定位到 SourceFileRenamer 的唯一调用处，在 proguard/obfuscate/Obfuscator.java 的 467 行，把 if 判断注释掉。  
 
-![图片](https://github.com/pansong291/Pictures/raw/master/github/L-JINBIN/Oo0Proguard/011.jpg)  
+![图片](https://pansong291.github.io/Pictures/github/L-JINBIN/Oo0Proguard/011.jpg)  
 
 到这边我们已完成了所有的修改，再次点击菜单 Build - Build Artifacts - Oo0Projuard:jar - Build，编译出 proguard-base-5.3.3.jar 文件。  
 
@@ -158,15 +158,15 @@ sourceFileAttribute.u2sourceFileIndex =
 
 现在来替换 Android Studio 的 Proguard，在这之前记得先退出 Android Studio，然后回到我们刚刚打开的目录  
 
-![图片](https://github.com/pansong291/Pictures/raw/master/github/L-JINBIN/Oo0Proguard/012.jpg)  
+![图片](https://pansong291.github.io/Pictures/github/L-JINBIN/Oo0Proguard/012.jpg)  
 
 打开 5.3.3，把 proguard-base-5.3.3.jar 重命名为 proguard-base-5.3.3_bak.jar，再把我们编译好的 proguard-base-5.3.3.jar 复制进来。注意，当我们通过补丁升级 Android Studio 前需要还原文件，否则无法升级。  
 
-![图片](https://github.com/pansong291/Pictures/raw/master/github/L-JINBIN/Oo0Proguard/013.jpg)  
+![图片](https://pansong291.github.io/Pictures/github/L-JINBIN/Oo0Proguard/013.jpg)  
 
 现在我们再次打开 Android Studio，打开项目，进入 app 下的 build.gradle，把 minifyEnabled 设为 true，开启 Proguard 混淆功能。  
 
-![图片](https://github.com/pansong291/Pictures/raw/master/github/L-JINBIN/Oo0Proguard/014.jpg)  
+![图片](https://pansong291.github.io/Pictures/github/L-JINBIN/Oo0Proguard/014.jpg)  
 
 然后再打开 proguard-rules.pro 混淆配置文件，加入下面的内容：  
 
@@ -185,9 +185,9 @@ sourceFileAttribute.u2sourceFileIndex =
 
 编译完成后，点击菜单 Build- Analyze APK，打开我们刚刚编译好的 apk 文件，然后点击 classes.dex，就可以看到类名、方法名、字段名都被混淆成了各种 Oo0 了。  
 
-![图片](https://github.com/pansong291/Pictures/raw/master/github/L-JINBIN/Oo0Proguard/015.jpg)  
+![图片](https://pansong291.github.io/Pictures/github/L-JINBIN/Oo0Proguard/015.jpg)  
 
 把 apk 复制到手机，使用 MT 打开里面的 classes.dex 文件，随便打开一个类，可以看到源文件名也更改成功了，这边我没有加密，只是在后面加了 -encrypt  
 
-![图片](https://github.com/pansong291/Pictures/raw/master/github/L-JINBIN/Oo0Proguard/016.jpg)  
+![图片](https://pansong291.github.io/Pictures/github/L-JINBIN/Oo0Proguard/016.jpg)  
 
